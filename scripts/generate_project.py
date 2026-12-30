@@ -76,8 +76,8 @@ for idx,(key,title,labels,dests) in enumerate(pages,1):
         d.text((x+18,y+22),label[:34],font=font(16,True),fill=(221,237,255))
         od.rounded_rectangle((x,y,x+cw,y+ch),radius=12,fill=(80,160,255,75),outline=(110,190,255,255),width=3)
     d.text((54,515),"ARROWS  Navigate     OK  Select     MENU  Home",font=font(13),fill=(128,158,193))
-    base.quantize(colors=16, method=Image.Quantize.MEDIANCUT).save(M/f"{key}.png")
-    overlay.quantize(colors=16, method=Image.Quantize.FASTOCTREE).save(M/f"{key}_highlight.png")
+    base.quantize(colors=8, method=Image.Quantize.MEDIANCUT).save(M/f"{key}.png")
+    overlay.quantize(colors=4, method=Image.Quantize.FASTOCTREE).save(M/f"{key}_highlight.png")
     overlay.quantize(colors=16, method=Image.Quantize.FASTOCTREE).save(M/f"{key}_select.png")
     # XML for selectable button rectangles, one per item
     buttons=[]
