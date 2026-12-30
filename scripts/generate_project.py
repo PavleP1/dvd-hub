@@ -78,14 +78,13 @@ for idx,(key,title,labels,dests) in enumerate(pages,1):
     d.text((54,515),"ARROWS  Navigate     OK  Select     MENU  Home",font=font(13),fill=(128,158,193))
     base.quantize(colors=8, method=Image.Quantize.MEDIANCUT).save(M/f"{key}.png")
     overlay.quantize(colors=4, method=Image.Quantize.FASTOCTREE).save(M/f"{key}_highlight.png")
-    overlay.quantize(colors=16, method=Image.Quantize.FASTOCTREE).save(M/f"{key}_select.png")
     # XML for selectable button rectangles, one per item
     buttons=[]
     for j,label in enumerate(labels):
         col=j//rows if cols==2 else 0; row=j%rows
         x=54+col*(cw+18); y=190+row*(ch+13)
         buttons.append(f'<button x0="{x}" y0="{y}" x1="{x+cw}" y1="{y+ch}" />')
-    xml=f'''<subpictures format="PAL"><stream><spu start="00:00:00.00" image="assets/menus/{key}.png" highlight="assets/menus/{key}_highlight.png" select="assets/menus/{key}_select.png" force="yes">{''.join(buttons)}</spu></stream></subpictures>'''
+    xml=f'''<subpictures format="PAL"><stream><spu start="00:00:00.00" image="assets/menus/{key}.png" highlight="assets/menus/{key}_highlight.png" force="yes">{''.join(buttons)}</spu></stream></subpictures>'''
     (X/f"{key}_spumux.xml").write_text(xml)
 # menu map for authoring XML; each PGC has explicit remote-button commands
 pgcs=[]
