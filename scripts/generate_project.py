@@ -68,23 +68,31 @@ for idx,(key,title,labels,dests) in enumerate(pages,1):
     n=len(labels); cols=2 if n>=4 else 1
     rows=math.ceil(n/cols); cw=286 if cols==2 else 580
     ch=70 if cols==2 else 62
-    overlay=Image.new("RGBA",(W,H),(0,0,0,0)); od=ImageDraw.Draw(overlay)
+    # The unselected appearance is baked into the MPEG background.
+    # Keep both DVD button-state masks binary and geometrically identical.
+    highlight=Image.new("P",(W,H),0)
+    select=Image.new("P",(W,H),0)
+    highlight.putpalette([0,0,0,90,175,255]+[0,0,0]*254)
+    select.putpalette([0,0,0,255,205,90]+[0,0,0]*254)
+    hd=ImageDraw.Draw(highlight); sd=ImageDraw.Draw(select)
     for j,label in enumerate(labels):
         col=j//rows if cols==2 else 0; row=j%rows
         x=54+col*(cw+18); y=190+row*(ch+13)
         d.rounded_rectangle((x,y,x+cw,y+ch),radius=12,fill=(17,37,65),outline=(48,89,132),width=2)
         d.text((x+18,y+22),label[:34],font=font(16,True),fill=(221,237,255))
-        od.rounded_rectangle((x,y,x+cw,y+ch),radius=12,fill=(80,160,255,75),outline=(110,190,255,255),width=3)
+        hd.rounded_rectangle((x,y,x+cw,y+ch),radius=12,outline=1,width=4)
+        sd.rounded_rectangle((x,y,x+cw,y+ch),radius=12,outline=1,width=4)
     d.text((54,515),"ARROWS  Navigate     OK  Select     MENU  Home",font=font(13),fill=(128,158,193))
     base.quantize(colors=8, method=Image.Quantize.MEDIANCUT).save(M/f"{key}.png")
-    overlay.quantize(colors=4, method=Image.Quantize.FASTOCTREE).save(M/f"{key}_highlight.png")
-    # XML for selectable button rectangles, one per item
+    highlight.save(M/f"{key}_highlight.png",transparency=0,optimize=True)
+    select.save(M/f"{key}_select.png",transparency=0,optimize=True)
+    # Normal appearance comes from the menu MPEG; SPU carries only states.
     buttons=[]
     for j,label in enumerate(labels):
         col=j//rows if cols==2 else 0; row=j%rows
         x=54+col*(cw+18); y=190+row*(ch+13)
         buttons.append(f'<button x0="{x}" y0="{y}" x1="{x+cw}" y1="{y+ch}" />')
-    xml=f'''<subpictures format="PAL"><stream><spu start="00:00:00.00" image="assets/menus/{key}.png" highlight="assets/menus/{key}_highlight.png" force="yes">{''.join(buttons)}</spu></stream></subpictures>'''
+    xml=f'''<subpictures><stream><spu start="00:00:00.00" highlight="assets/menus/{key}_highlight.png" select="assets/menus/{key}_select.png" force="yes">{''.join(buttons)}</spu></stream></subpictures>'''
     (X/f"{key}_spumux.xml").write_text(xml)
 # menu map for authoring XML; each PGC has explicit remote-button commands
 pgcs=[]
