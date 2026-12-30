@@ -98,6 +98,6 @@ for idx,(key,title,labels,dests) in enumerate(pages,1):
 pgcs=[]
 for i,(key,title,labels,dests) in enumerate(pages,1):
     btns="".join(f"<button>jump menu {dest};</button>" for dest in dests)
-    pgcs.append(f'<pgc><vob file="build/menus/{key}.mpg" pause="inf"/>{btns}</pgc>')
-(X/"dvdauthor.xml").write_text('<dvdauthor dest="build/DVD"><vmgm><fpc>jump menu 1;</fpc><menus><video format="pal" aspect="16:9"/>'+''.join(pgcs)+'</menus></vmgm><titleset><titles><video format="pal" aspect="16:9"/><pgc><vob file="build/menus/home_en.mpg" pause="inf"/></pgc></titles></titleset></dvdauthor>')
+    pgcs.append(f'<pgc><vob file="build/menus/{key}.mpg" pause="inf"/>{btns}<post>jump menu {i};</post></pgc>')
+(X/"dvdauthor.xml").write_text('<dvdauthor dest="build/DVD"><vmgm><fpc>jump menu 1;</fpc><menus><video format="pal" aspect="16:9"/>'+''.join(pgcs)+'</menus></vmgm><titleset><titles><video format="pal" aspect="16:9"/><pgc><vob file="build/raw/home_en.mpg"/></pgc></titles></titleset></dvdauthor>')
 print(f"Generated {len(pages)} NOVA menu screens.")
