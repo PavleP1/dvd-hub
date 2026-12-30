@@ -7,7 +7,7 @@ on:
       - '**'
       - '.github/workflows/build-dvd.yml'
 permissions:
-  contents: read
+  contents: write
 jobs:
   build-dvd:
     runs-on: ubuntu-latest
@@ -28,3 +28,13 @@ jobs:
           path: build/NOVA_MEDIA.iso
           if-no-files-found: error
           retention-days: 14
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: nova-build-${{ github.run_number }}
+          name: NOVA DVD Build ${{ github.run_number }}
+          body: |
+            Automated PAL DVD-Video build from commit ${{ github.sha }}.
+            Download NOVA_MEDIA.iso and follow the README for burning instructions.
+          files: build/NOVA_MEDIA.iso
+          fail_on_unmatched_files: true
