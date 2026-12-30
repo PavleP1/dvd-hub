@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
+export VIDEO_FORMAT=PAL
 cd "$(dirname "$0")"
 command -v ffmpeg >/dev/null
 command -v spumux >/dev/null
