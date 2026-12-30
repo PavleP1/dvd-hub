@@ -1,0 +1,30 @@
+name: Build NOVA DVD
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+    paths:
+      - '**'
+      - '.github/workflows/build-dvd.yml'
+permissions:
+  contents: read
+jobs:
+  build-dvd:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Install DVD authoring tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg dvdauthor genisoimage python3-pil
+      - name: Build PAL DVD image
+        run: bash build.sh
+      - name: Upload DVD ISO
+        uses: actions/upload-artifact@v4
+        with:
+          name: nova-dvd-iso
+          path: build/NOVA_MEDIA.iso
+          if-no-files-found: error
+          retention-days: 14
